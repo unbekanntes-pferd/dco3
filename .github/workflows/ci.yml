@@ -48,19 +48,23 @@ jobs:
       run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
   test:
+    name: test (${{ matrix.toolchain.label }}, ${{ matrix.features }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        # stable and the declared MSRV (rust-version in Cargo.toml)
-        toolchain: [ "stable", "1.88" ]
+        # Keep job labels independent of the Rust version for required status checks.
+        # The MSRV version must match rust-version in Cargo.toml.
+        toolchain:
+          - { label: stable, version: stable }
+          - { label: MSRV, version: "1.95" }
         features: [ "default", "all" ]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
       with:
-        toolchain: ${{ matrix.toolchain }}
+        toolchain: ${{ matrix.toolchain.version }}
     - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         key: ${{ matrix.features }}
