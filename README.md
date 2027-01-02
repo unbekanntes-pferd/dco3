@@ -30,7 +30,7 @@ For now, please refer to [dccmd-rs](https://github.com/unbekanntes-pferd/dccmd-r
 
 ## Minimum supported Rust version
 
-The MSRV is declared as `rust-version` in `Cargo.toml` (currently **1.88**) and tested in CI.
+The MSRV is declared as `rust-version` in `Cargo.toml` (currently **1.95**) and tested in CI.
 
 ## Development
 
