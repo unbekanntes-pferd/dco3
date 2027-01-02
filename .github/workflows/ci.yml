@@ -54,7 +54,7 @@ jobs:
       fail-fast: false
       matrix:
         # stable and the declared MSRV (rust-version in Cargo.toml)
-        toolchain: [ "stable", "1.88" ]
+        toolchain: [ "stable", "1.95" ]
         features: [ "default", "all" ]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
